@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gamified Incentive System — Phone Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --green: #22c55e;
+  --green-dark: #16a34a;
+  --blue: #2563eb;
+  --red: #ef4444;
+  --red-dark: #dc2626;
+  --orange: #f97316;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+}
+
+html, body {
+  height: 100%;
+  background: #fdf6e4;
+}
+
+body {
+  font-family: 'Inter', -apple-system, system-ui, sans-serif;
+  background: #fdf6e4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+}
+
+.phones-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.phone-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.phone-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.label-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.label-sub {
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+.label-before .label-title { color: var(--red); }
+.label-before .label-sub { color: rgba(239,68,68,0.5); }
+.label-after .label-title { color: var(--green); }
+.label-after .label-sub { color: rgba(34,197,94,0.5); }
+
+.connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  margin-top: 2rem;
+  flex-shrink: 0;
+  animation: pulseArrow 2s ease-in-out infinite;
+}
+
+@keyframes pulseArrow {
+  0%, 100% { opacity: 0.7; transform: translateX(0); }
+  50%      { opacity: 1;   transform: translateX(4px); }
+}
+
+.phone-frame {
+  width: 300px;
+  height: 640px;
+  background: #111827;
+  border-radius: 44px;
+  padding: 9px;
+  position: relative;
+  animation: phoneIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.phone-before {
+  box-shadow: 0 0 0 2px rgba(239,68,68,0.15), 0 30px 60px -12px rgba(0,0,0,0.6), 0 0 80px rgba(239,68,68,0.06);
+  animation-delay: 0s;
+}
+
+.phone-after {
+  box-shadow: 0 0 0 2px rgba(34,197,94,0.15), 0 30px 60px -12px rgba(0,0,0,0.6), 0 0 80px rgba(34,197,94,0.06);
+  animation-delay: 0.15s;
+}
+
+@keyframes phoneIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.phone-notch {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 26px;
+  background: #111827;
+  border-radius: 0 0 18px 18px;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.notch-cam {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1f2937;
+  border: 2px solid #374151;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border-radius: 36px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 22px 5px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--slate-800);
+  flex-shrink: 0;
+}
+
+.status-icons {
+  display: flex;
+  gap: 4px;
+  font-size: 0.5rem;
+  color: var(--slate-600);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 14px 8px;
+  border-bottom: 1px solid var(--slate-100);
+  flex-shrink: 0;
+}
+
+.header-back { cursor: pointer; }
+
+.header-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  line-height: 1.2;
+}
+
+.header-store {
+  font-size: 0.5rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--green-dark);
+  padding: 1px 7px;
+  border-radius: 4px;
+  width: fit-content;
+  margin-top: 2px;
+}
+
+.header-store-red { background: var(--red); }
+
+.header-search { cursor: pointer; padding: 4px; }
+
+/* BEFORE PHONE */
+.before-screen { background: #fef2f2; }
+.before-header { border-bottom: 1px solid rgba(239,68,68,0.15); }
+
+.before-content {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+}
+
+.notif-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.notif {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 0.55rem;
+  line-height: 1.35;
+  font-weight: 500;
+  animation: notifSlide 0.4s ease both;
+}
+
+.notif:nth-child(1) { animation-delay: 0.3s; }
+.notif:nth-child(2) { animation-delay: 0.45s; }
+.notif:nth-child(3) { animation-delay: 0.6s; }
+.notif:nth-child(4) { animation-delay: 0.75s; }
+.notif:nth-child(5) { animation-delay: 0.9s; }
+
+@keyframes notifSlide {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.notif-red { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); color: #991b1b; }
+.notif-orange { background: rgba(249,115,22,0.1); border: 1px solid rgba(249,115,22,0.2); color: #9a3412; }
+.notif-gray { background: rgba(100,116,139,0.08); border: 1px solid rgba(100,116,139,0.15); color: var(--slate-700); }
+
+.notif-icon { flex-shrink: 0; font-size: 0.6rem; margin-top: 1px; }
+.notif-text { flex: 1; }
+
+.sheet-wrapper {
+  border-radius: 8px;
+  border: 1px solid rgba(239,68,68,0.15);
+  overflow: hidden;
+  background: #fff;
+  animation: notifSlide 0.4s ease 1.05s both;
+}
+
+.sheet-table { width: 100%; border-collapse: collapse; font-size: 0.45rem; text-align: left; }
+.sheet-table thead { background: var(--slate-700); color: #fff; }
+.sheet-table th { padding: 4px 4px; font-weight: 700; font-size: 0.42rem; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.sheet-table td { padding: 3.5px 4px; border-bottom: 1px solid var(--slate-100); color: var(--slate-700); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sheet-table tbody tr:nth-child(even) { background: var(--slate-50); }
+.cell-red { color: var(--red-dark); font-weight: 700; background: rgba(239,68,68,0.08); }
+.cell-orange { color: var(--orange); font-weight: 700; background: rgba(249,115,22,0.08); }
+.cell-green { color: var(--green-dark); font-weight: 700; }
+
+.before-content::-webkit-scrollbar { width: 3px; }
+.before-content::-webkit-scrollbar-track { background: transparent; }
+.before-content::-webkit-scrollbar-thumb { background: rgba(239,68,68,0.25); border-radius: 10px; }
+
+/* AFTER PHONE — Medal System */
+.medal-bar {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--slate-50);
+  border-bottom: 1.5px solid var(--slate-200);
+  flex-shrink: 0;
+}
+
+.medal-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.25s, box-shadow 0.25s;
+  border: 1.5px solid transparent;
+  min-width: 70px;
+}
+
+.medal-slot.active {
+  background: rgba(34,197,94,0.07);
+  border-color: rgba(34,197,94,0.25);
+}
+
+.medal-circle {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: var(--slate-500);
+  transition: color 0.5s ease, transform 0.3s ease, filter 0.5s ease;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+.medal-slot.completed .medal-circle {
+  color: var(--green);
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px rgba(34,197,94,0.45)) drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.medal-slot.completed .medal-circle::after {
+  content: '\2713';
+  position: absolute;
+  bottom: 0px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  font-size: 0.45rem;
+  font-weight: 900;
+  color: var(--green-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+.medal-icon { width: 100%; height: 100%; }
+
+.medal-values { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.medal-current { font-size: 0.65rem; font-weight: 700; color: var(--green-dark); transition: color 0.3s; }
+.medal-target { font-size: 0.5rem; color: var(--slate-400); font-weight: 500; }
+
+.product-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  align-content: start;
+}
+
+.product-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: tileIn 0.35s ease both;
+}
+
+.product-tile:nth-child(1) { animation-delay: 0.00s; }
+.product-tile:nth-child(2) { animation-delay: 0.04s; }
+.product-tile:nth-child(3) { animation-delay: 0.08s; }
+.product-tile:nth-child(4) { animation-delay: 0.12s; }
+.product-tile:nth-child(5) { animation-delay: 0.16s; }
+.product-tile:nth-child(6) { animation-delay: 0.20s; }
+.product-tile:nth-child(7) { animation-delay: 0.24s; }
+.product-tile:nth-child(8) { animation-delay: 0.28s; }
+.product-tile:nth-child(9) { animation-delay: 0.32s; }
+
+@keyframes tileIn {
+  from { opacity: 0; transform: scale(0.85) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.product-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.tile-img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+}
+
+.tile-name {
+  font-size: 0.55rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.tab-bar {
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 0 10px;
+  border-top: 1px solid var(--slate-200);
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.45rem;
+  font-weight: 500;
+  color: var(--slate-400);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.tab-active { color: var(--green-dark); }
+.cart-wrapper { position: relative; }
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 14px;
+  height: 14px;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.45rem;
+  font-weight: 700;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.controls { display: flex; gap: 0.75rem; }
+
+.btn-play, .btn-reset {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.btn-play { background: #2b1d12; color: #fdf6e4; box-shadow: 0 4px 15px rgba(43,29,18,0.25); }
+.btn-play:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(43,29,18,0.35); }
+.btn-reset { background: #fff; color: #2b1d12; border: 1px solid #2b1d1222; }
+.btn-reset:hover { background: #fdf2dc; }
+
+.product-area::-webkit-scrollbar { width: 3px; }
+.product-area::-webkit-scrollbar-track { background: transparent; }
+.product-area::-webkit-scrollbar-thumb { background: var(--slate-300); border-radius: 10px; }
+
+
+.product-tile.adding { animation: tileAdded 0.5s ease both; }
+@keyframes tileAdded {
+  0%   { transform: scale(1); box-shadow: 0 0 0 rgba(34,197,94,0); }
+  40%  { transform: scale(1.08); box-shadow: 0 6px 18px rgba(34,197,94,0.35); }
+  100% { transform: scale(1); box-shadow: 0 0 0 rgba(34,197,94,0); }
+}
+.product-tile.adding .tile-img { box-shadow: 0 0 0 2px var(--green); border-radius: 10px; }
+
+.fly-chip {
+  position: absolute;
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  z-index: 50;
+  pointer-events: none;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+  transition: transform 0.6s cubic-bezier(0.5, 0, 0.6, 1), opacity 0.6s, width 0.6s, height 0.6s;
+}
+
+.medal-slot.pulsing .medal-circle {
+  animation: medalPulse 0.6s ease;
+}
+@keyframes medalPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.18); filter: drop-shadow(0 0 14px rgba(34,197,94,0.6)) drop-shadow(0 2px 4px rgba(0,0,0,0.15)); }
+}
+.medal-slot.completed.pulsing .medal-circle {
+  animation: medalPulseDone 0.7s ease;
+}
+@keyframes medalPulseDone {
+  0%   { transform: scale(1.1); }
+  40%  { transform: scale(1.3); filter: drop-shadow(0 0 18px rgba(34,197,94,0.8)) drop-shadow(0 2px 4px rgba(0,0,0,0.15)); }
+  100% { transform: scale(1.1); }
+}
+
+.cart-wrapper.bumping svg { animation: cartBump 0.4s ease; }
+@keyframes cartBump {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.25); }
+}
+
+.product-area { position: relative; }
+
+
+.incentive-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 70px;
+  transform: translate(-50%, 30px);
+  width: 90%;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  border: 1.5px solid var(--green);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 32px rgba(34,197,94,0.25), 0 4px 12px rgba(0,0,0,0.08);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.34,1.56,0.64,1);
+  font-family: inherit;
+}
+.incentive-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.incentive-head {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.55rem; font-weight: 700;
+  color: var(--green-dark); text-transform: uppercase;
+  letter-spacing: 0.06em; margin-bottom: 4px;
+}
+.incentive-head .spark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--green); color: #fff; font-size: 0.6rem;
+}
+.incentive-amount {
+  font-size: 1.4rem; font-weight: 800;
+  color: var(--slate-800); letter-spacing: -0.02em;
+  display: flex; align-items: baseline; gap: 4px;
+  margin-bottom: 2px;
+}
+.incentive-amount .currency { font-size: 0.85rem; font-weight: 700; color: var(--slate-600); }
+.incentive-amount .delta {
+  font-size: 0.55rem; font-weight: 700; color: var(--green-dark);
+  background: rgba(34,197,94,0.12); padding: 2px 6px; border-radius: 8px;
+  margin-left: 6px;
+}
+.incentive-sub {
+  font-size: 0.5rem; color: var(--slate-500); font-weight: 500;
+  margin-bottom: 6px;
+}
+.incentive-rows { display: flex; flex-direction: column; gap: 3px; }
+.incentive-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.5rem;
+  padding: 3px 0;
+  border-top: 1px dashed rgba(0,0,0,0.06);
+}
+.incentive-row:first-child { border-top: none; }
+.incentive-row .label { display: flex; align-items: center; gap: 5px; color: var(--slate-700); font-weight: 500; }
+.incentive-row .label .check {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--green); color: #fff;
+  font-size: 0.4rem; font-weight: 900;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.incentive-row .val { font-weight: 700; color: var(--slate-800); font-variant-numeric: tabular-nums; }
+.incentive-row.total { border-top: 1px solid rgba(0,0,0,0.12); padding-top: 5px; margin-top: 2px; }
+.incentive-row.total .label { color: var(--slate-900); font-weight: 700; }
+.incentive-row.total .val { color: var(--green-dark); font-size: 0.65rem; }
+
+
+@media (max-width: 750px) {
+  .phones-row { flex-direction: column; gap: 1.5rem; }
+  .connector { margin-top: 0; transform: rotate(90deg); }
+  body { align-items: flex-start; }
+  .scene { padding: 1.5rem 1rem 2rem; }
+}
+
+@media (max-height: 740px) and (min-width: 751px) {
+  .phone-frame { width: 260px; height: 560px; border-radius: 38px; }
+  .phone-screen { border-radius: 30px; }
+  .phone-notch { width: 95px; height: 22px; border-radius: 0 0 14px 14px; }
+}
+  </style>
+</head>
+<body>
+
+  <div class="scene">
+    <div class="phones-row">
+
+      <!-- BEFORE PHONE -->
+      <div class="phone-column">
+        <div class="phone-label label-before">
+          <span class="label-title">Before</span>
+          <span class="label-sub">Complex metrics, no clarity</span>
+        </div>
+        <div class="phone-frame phone-before">
+          <div class="phone-notch"><div class="notch-cam"></div></div>
+          <div class="phone-screen before-screen">
+            <div class="status-bar">
+              <span class="status-time">4:42</span>
+              <div class="status-icons">
+                <span class="signal">●●●○</span>
+                <span class="wifi">▲</span>
+                <span class="battery">▮</span>
+              </div>
+            </div>
+            <div class="app-header before-header">
+              <div class="header-back">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+              </div>
+              <div class="header-info">
+                <span class="header-title">Targets Dashboard</span>
+                <span class="header-store header-store-red">Store #12 — Gandhe V.</span>
+              </div>
+              <div class="header-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+            </div>
+            <div class="before-content">
+              <div class="notif-stack">
+                <div class="notif notif-red"><span class="notif-icon">✗</span><span class="notif-text">Target missed! High-margin at Store #12</span></div>
+                <div class="notif notif-orange"><span class="notif-icon">⚠</span><span class="notif-text">14 pending metrics this week</span></div>
+                <div class="notif notif-red"><span class="notif-icon">✗</span><span class="notif-text">Low margin alert: Noodles category</span></div>
+                <div class="notif notif-orange"><span class="notif-icon">⚠</span><span class="notif-text">Liquidation target: 0% achieved</span></div>
+                <div class="notif notif-gray"><span class="notif-icon">📋</span><span class="notif-text">Review 23 SKU targets before next visit</span></div>
+              </div>
+              <div class="sheet-wrapper">
+                <table class="sheet-table">
+                  <thead><tr><th>SKU</th><th>Tgt</th><th>Done</th><th>Gap</th><th>Mgn%</th><th>Cat</th><th>Pri</th></tr></thead>
+                  <tbody>
+                    <tr><td>SNK041</td><td>50</td><td>12</td><td class="cell-red">-76%</td><td>8.2</td><td>Snk</td><td class="cell-red">P1</td></tr>
+                    <tr><td>NDL018</td><td>30</td><td>30</td><td class="cell-green">0%</td><td>4.5</td><td>Ndl</td><td>P3</td></tr>
+                    <tr><td>SHP092</td><td>25</td><td>6</td><td class="cell-red">-76%</td><td>12.1</td><td>Shm</td><td class="cell-red">P1</td></tr>
+                    <tr><td>CHO007</td><td>40</td><td>18</td><td class="cell-orange">-55%</td><td>6.7</td><td>Chc</td><td class="cell-orange">P2</td></tr>
+                    <tr><td>BSC033</td><td>60</td><td>22</td><td class="cell-red">-63%</td><td>5.3</td><td>Bsc</td><td class="cell-red">P1</td></tr>
+                    <tr><td>PHL055</td><td>15</td><td>15</td><td class="cell-green">0%</td><td>18.4</td><td>Phr</td><td>P3</td></tr>
+                    <tr><td>HMC012</td><td>20</td><td>3</td><td class="cell-red">-85%</td><td>9.0</td><td>HmC</td><td class="cell-red">P1</td></tr>
+                    <tr><td>BBY061</td><td>10</td><td>4</td><td class="cell-orange">-60%</td><td>7.8</td><td>Bby</td><td class="cell-orange">P2</td></tr>
+                    <tr><td>OIL029</td><td>35</td><td>11</td><td class="cell-red">-69%</td><td>3.2</td><td>Oil</td><td class="cell-red">P1</td></tr>
+                    <tr><td>TEA044</td><td>45</td><td>20</td><td class="cell-orange">-56%</td><td>5.9</td><td>Tea</td><td class="cell-orange">P2</td></tr>
+                    <tr><td>FLR038</td><td>55</td><td>14</td><td class="cell-red">-75%</td><td>4.1</td><td>Flr</td><td class="cell-red">P1</td></tr>
+                    <tr><td>RCE021</td><td>70</td><td>35</td><td class="cell-orange">-50%</td><td>2.8</td><td>Rce</td><td>P2</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARROW CONNECTOR -->
+      <div class="connector">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="23" fill="#22c55e" opacity="0.15"/>
+          <path d="M16 24h16M28 18l6 6-6 6" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- AFTER PHONE -->
+      <div class="phone-column">
+        <div class="phone-label label-after">
+          <span class="label-title">After</span>
+          <span class="label-sub">Gamified, clear targets</span>
+        </div>
+        <div class="phone-frame phone-after">
+          <div class="phone-notch"><div class="notch-cam"></div></div>
+          <div class="phone-screen">
+            <div class="status-bar">
+              <span class="status-time">4:42</span>
+              <div class="status-icons">
+                <span class="signal">●●●○</span>
+                <span class="wifi">▲</span>
+                <span class="battery">▮</span>
+              </div>
+            </div>
+            <div class="app-header">
+              <div class="header-back">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+              </div>
+              <div class="header-info">
+                <span class="header-title">Categories</span>
+                <span class="header-store">Gandhe Viranna Kiranam</span>
+              </div>
+              <div class="header-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+            </div>
+            <div class="medal-bar">
+              <div class="medal-slot active" data-medal="f" onclick="selectMedal('f')">
+                <div class="medal-circle">
+                  <svg class="medal-icon" viewBox="0 0 64 64" fill="none">
+                    <path d="M22 8h20l6 16H16L22 8z" fill="currentColor" opacity="0.25"/>
+                    <circle cx="32" cy="38" r="16" fill="currentColor"/>
+                    <circle cx="32" cy="38" r="12" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.5"/>
+                    <path d="M20 10l4-6h16l4 6" stroke="currentColor" stroke-width="2" fill="none" opacity="0.4"/>
+                    <rect x="28" y="4" width="8" height="5" rx="1.5" fill="currentColor" opacity="0.35"/>
+                  </svg>
+                </div>
+                <div class="medal-values"><span class="medal-current">₹0</span><span class="medal-target">₹300</span></div>
+              </div>
+              <div class="medal-slot" data-medal="b" onclick="selectMedal('b')">
+                <div class="medal-circle">
+                  <svg class="medal-icon" viewBox="0 0 64 64" fill="none">
+                    <path d="M22 8h20l6 16H16L22 8z" fill="currentColor" opacity="0.25"/>
+                    <circle cx="32" cy="38" r="16" fill="currentColor"/>
+                    <circle cx="32" cy="38" r="12" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.5"/>
+                    <path d="M20 10l4-6h16l4 6" stroke="currentColor" stroke-width="2" fill="none" opacity="0.4"/>
+                    <rect x="28" y="4" width="8" height="5" rx="1.5" fill="currentColor" opacity="0.35"/>
+                  </svg>
+                </div>
+                <div class="medal-values"><span class="medal-current">₹0</span><span class="medal-target">₹300</span></div>
+              </div>
+              <div class="medal-slot" data-medal="v" onclick="selectMedal('v')">
+                <div class="medal-circle">
+                  <svg class="medal-icon" viewBox="0 0 64 64" fill="none">
+                    <path d="M22 8h20l6 16H16L22 8z" fill="currentColor" opacity="0.25"/>
+                    <circle cx="32" cy="38" r="16" fill="currentColor"/>
+                    <circle cx="32" cy="38" r="12" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.5"/>
+                    <path d="M20 10l4-6h16l4 6" stroke="currentColor" stroke-width="2" fill="none" opacity="0.4"/>
+                    <rect x="28" y="4" width="8" height="5" rx="1.5" fill="currentColor" opacity="0.35"/>
+                  </svg>
+                </div>
+                <div class="medal-values"><span class="medal-current">₹0</span><span class="medal-target">₹201</span></div>
+              </div>
+            </div>
+            <div class="product-area" id="productArea"></div>
+            <div class="incentive-toast" id="incentiveToast">
+              <div class="incentive-head">
+                <span class="spark">★</span>
+                <span>Order placed · Incentive earned</span>
+              </div>
+              <div class="incentive-amount">
+                <span class="currency">₹</span><span id="incentiveAmount">0</span>
+                <span class="delta" id="incentiveDelta">+₹0</span>
+              </div>
+              <div class="incentive-sub">Gandhe Viranna Kiranam · ₹10 / medal completed</div>
+              <div class="incentive-rows">
+                <div class="incentive-row" id="incRowF" style="opacity:0.4;">
+                  <span class="label"><span class="check" style="background:var(--slate-300);">·</span>Focus medal</span>
+                  <span class="val">₹0</span>
+                </div>
+                <div class="incentive-row" id="incRowB" style="opacity:0.4;">
+                  <span class="label"><span class="check" style="background:var(--slate-300);">·</span>Brand medal</span>
+                  <span class="val">₹0</span>
+                </div>
+                <div class="incentive-row" id="incRowV" style="opacity:0.4;">
+                  <span class="label"><span class="check" style="background:var(--slate-300);">·</span>Velocity medal</span>
+                  <span class="val">₹0</span>
+                </div>
+                <div class="incentive-row total">
+                  <span class="label">Total at this store</span>
+                  <span class="val" id="incTotal">₹0</span>
+                </div>
+              </div>
+            </div>
+            <div class="tab-bar">
+              <div class="tab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+                <span>Offers</span>
+              </div>
+              <div class="tab tab-active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Categories</span>
+              </div>
+              <div class="tab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                <span>Brand</span>
+              </div>
+              <div class="tab tab-cart">
+                <div class="cart-wrapper">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+                  <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+                </div>
+                <span>Cart</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="controls">
+      <button class="btn-play" id="btnPlay" onclick="startDemo()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+        <span>Play Demo</span>
+      </button>
+      <button class="btn-reset" id="btnReset" onclick="resetDemo()" style="display:none;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 105.64-12.36L1 10"/></svg>
+        <span>Reset</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+const medalProducts = {
+  f: [
+    { name: 'SuperSaver',   emoji: '🏷️', bg: '#fef3c7' },
+    { name: 'Chocolates',   emoji: '🍫', bg: '#fce4ec' },
+    { name: 'Biscuit',      emoji: '🍪', bg: '#fff3e0' },
+    { name: 'Snacks',       emoji: '🥨', bg: '#e8f5e9' },
+    { name: 'Noodles',      emoji: '🍜', bg: '#fff9c4' },
+    { name: 'Shampoo',      emoji: '🧴', bg: '#e0f2fe' },
+    { name: 'Baby Care',    emoji: '🧸', bg: '#fce7f3' },
+    { name: 'Pharma',       emoji: '💊', bg: '#dbeafe' },
+    { name: 'Home Care',    emoji: '🧹', bg: '#d1fae5' }
+  ],
+  b: [
+    { name: 'Private Tea',  emoji: '🍵', bg: '#d1fae5' },
+    { name: 'Own Spices',   emoji: '🌶️', bg: '#ffedd5' },
+    { name: 'Store Oil',    emoji: '🫒', bg: '#fef9c3' },
+    { name: 'House Flour',  emoji: '🌾', bg: '#fce4ec' },
+    { name: 'Brand Rice',   emoji: '🍚', bg: '#f5f0e0' },
+    { name: 'Store Soap',   emoji: '🧼', bg: '#e0f2fe' },
+    { name: 'Own Pickle',   emoji: '🫙', bg: '#fef3c7' },
+    { name: 'House Dal',    emoji: '🫘', bg: '#ffedd5' },
+    { name: 'Brand Sugar',  emoji: '🧂', bg: '#f0fdf4' }
+  ],
+  v: [
+    { name: 'Near Expiry',  emoji: '📦', bg: '#fef3c7' },
+    { name: 'Clearance',    emoji: '🏷️', bg: '#fce7f3' },
+    { name: 'Old Stock',    emoji: '📋', bg: '#e0e7ff' },
+    { name: 'Surplus',      emoji: '📊', bg: '#d1fae5' },
+    { name: 'Overstock',    emoji: '🗃️', bg: '#fee2e2' },
+    { name: 'Liquidation',  emoji: '💰', bg: '#fef9c3' }
+  ]
+};
+
+const medalStates = {
+  f: { current: 0, target: 300 },
+  b: { current: 0, target: 300 },
+  v: { current: 0, target: 201 }
+};
+
+let activeMedal = 'f';
+let demoRunning = false;
+let demoInterval = null;
+let cartCount = 0;
+
+function renderProducts(medal) {
+  const area = document.getElementById('productArea');
+  const products = medalProducts[medal];
+  area.innerHTML = products.map(p => `
+    <div class="product-tile">
+      <div class="tile-img" style="background:${p.bg};"><span>${p.emoji}</span></div>
+      <span class="tile-name">${p.name}</span>
+    </div>
+  `).join('');
+}
+
+function selectMedal(medal) {
+  activeMedal = medal;
+  document.querySelectorAll('.medal-slot').forEach(s => s.classList.remove('active'));
+  const slot = document.querySelector(`.medal-slot[data-medal="${medal}"]`);
+  if (slot) slot.classList.add('active');
+  renderProducts(medal);
+}
+
+function updateMedalUI(medal) {
+  const state = medalStates[medal];
+  const slot = document.querySelector(`.medal-slot[data-medal="${medal}"]`);
+  if (!slot) return;
+  slot.querySelector('.medal-current').textContent = `₹${state.current}`;
+  if (state.current >= state.target && !slot.classList.contains('completed')) {
+    slot.classList.add('completed');
+    onMedalCompleted(medal);
+  }
+}
+
+let earnedTotal = 0;
+function onMedalCompleted(medal) {
+  earnedTotal += 10;
+  const rowMap = { f: 'incRowF', b: 'incRowB', v: 'incRowV' };
+  const row = document.getElementById(rowMap[medal]);
+  if (row) {
+    row.style.opacity = '1';
+    const check = row.querySelector('.check');
+    if (check) { check.style.background = 'var(--green)'; check.textContent = '✓'; }
+    row.querySelector('.val').textContent = '₹10';
+  }
+  const toast = document.getElementById('incentiveToast');
+  const amt = document.getElementById('incentiveAmount');
+  const delta = document.getElementById('incentiveDelta');
+  const tot = document.getElementById('incTotal');
+  if (amt) amt.textContent = String(earnedTotal);
+  if (delta) delta.textContent = '+₹10';
+  if (tot) tot.textContent = '₹' + earnedTotal;
+  if (toast) {
+    toast.classList.add('show');
+    // briefly bump
+    toast.style.transform = 'translate(-50%, -4px)';
+    setTimeout(() => { toast.style.transform = ''; }, 250);
+  }
+}
+
+function resetIncentive() {
+  earnedTotal = 0;
+  const toast = document.getElementById('incentiveToast');
+  if (toast) toast.classList.remove('show');
+  ['incRowF','incRowB','incRowV'].forEach(id => {
+    const row = document.getElementById(id);
+    if (row) {
+      row.style.opacity = '0.4';
+      const check = row.querySelector('.check');
+      if (check) { check.style.background = 'var(--slate-300)'; check.textContent = '·'; }
+      row.querySelector('.val').textContent = '₹0';
+    }
+  });
+  const amt = document.getElementById('incentiveAmount');
+  const delta = document.getElementById('incentiveDelta');
+  const tot = document.getElementById('incTotal');
+  if (amt) amt.textContent = '0';
+  if (delta) delta.textContent = '+₹0';
+  if (tot) tot.textContent = '₹0';
+}
+
+function updateCart(count) {
+  cartCount = count;
+  const badge = document.getElementById('cartBadge');
+  if (count > 0) { badge.style.display = 'flex'; badge.textContent = count; }
+  else { badge.style.display = 'none'; }
+}
+
+function startDemo() {
+  if (demoRunning) return;
+  demoRunning = true;
+  resetIncentive();
+  document.getElementById('btnPlay').style.display = 'none';
+  document.getElementById('btnReset').style.display = 'flex';
+  resetMedalStates();
+  selectMedal('f');
+  updateCart(0);
+
+  // Sequence: each step picks a tile index in the current medal, adds value, increments cart.
+  // Items mostly map to 'f' set; we switch to 'b' and 'v' partway.
+  const sequence = [
+    { medal: 'f', tile: 0, add: 75 },
+    { medal: 'f', tile: 3, add: 90 },
+    { medal: 'f', tile: 1, add: 85 },
+    { medal: 'f', tile: 5, add: 50 },
+    { switchTo: 'b' },
+    { medal: 'b', tile: 0, add: 100 },
+    { medal: 'b', tile: 4, add: 80 },
+    { medal: 'b', tile: 2, add: 70 },
+    { medal: 'b', tile: 6, add: 50 },
+    { switchTo: 'v' },
+    { medal: 'v', tile: 0, add: 60 },
+    { medal: 'v', tile: 3, add: 75 },
+    { medal: 'v', tile: 5, add: 66 },
+  ];
+
+  let idx = 0;
+  const tick = () => {
+    if (idx >= sequence.length) { demoInterval = null; demoRunning = false; return; }
+    const step = sequence[idx];
+    if (step.switchTo) {
+      selectMedal(step.switchTo);
+      idx++;
+      demoInterval = setTimeout(tick, 600);
+      return;
+    }
+    addItemAnimated(step.medal, step.tile, step.add);
+    idx++;
+    demoInterval = setTimeout(tick, 850);
+  };
+  demoInterval = setTimeout(tick, 400);
+}
+
+function addItemAnimated(medal, tileIdx, addValue) {
+  const tiles = document.querySelectorAll('.product-tile');
+  const tile = tiles[tileIdx];
+  if (!tile) return;
+
+  // pulse the tile
+  tile.classList.add('adding');
+  setTimeout(() => tile.classList.remove('adding'), 500);
+
+  // flying chip from tile -> cart
+  const tileImg = tile.querySelector('.tile-img');
+  const cartIcon = document.querySelector('.tab-cart .cart-wrapper');
+  if (tileImg && cartIcon) {
+    const screen = tile.closest('.phone-screen');
+    const screenRect = screen.getBoundingClientRect();
+    const tileRect = tileImg.getBoundingClientRect();
+    const cartRect = cartIcon.getBoundingClientRect();
+    const chip = document.createElement('div');
+    chip.className = 'fly-chip';
+    chip.style.background = tileImg.style.background;
+    chip.innerHTML = tileImg.innerHTML;
+    chip.style.left = (tileRect.left - screenRect.left + (tileRect.width - 36) / 2) + 'px';
+    chip.style.top  = (tileRect.top  - screenRect.top  + (tileRect.height - 36) / 2) + 'px';
+    screen.appendChild(chip);
+    requestAnimationFrame(() => {
+      const dx = (cartRect.left - tileRect.left) + (cartRect.width - 36) / 2;
+      const dy = (cartRect.top  - tileRect.top)  + (cartRect.height - 36) / 2;
+      chip.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) scale(0.4)';
+      chip.style.opacity = '0.2';
+    });
+    setTimeout(() => {
+      chip.remove();
+      // bump cart + medal
+      const wrap = document.querySelector('.cart-wrapper');
+      if (wrap) { wrap.classList.add('bumping'); setTimeout(() => wrap.classList.remove('bumping'), 400); }
+      updateCart(cartCount + 1);
+      const slot = document.querySelector('.medal-slot[data-medal="' + medal + '"]');
+      if (slot) { slot.classList.add('pulsing'); setTimeout(() => slot.classList.remove('pulsing'), 700); }
+      medalStates[medal].current = Math.min(medalStates[medal].current + addValue, medalStates[medal].target);
+      updateMedalUI(medal);
+    }, 600);
+  }
+}
+
+function resetDemo() {
+  if (demoInterval) { clearTimeout(demoInterval); demoInterval = null; }
+  demoRunning = false;
+  resetMedalStates();
+  resetIncentive();
+  updateCart(0);
+  document.querySelectorAll('.medal-slot').forEach(slot => {
+    slot.classList.remove('completed');
+    slot.querySelector('.medal-current').textContent = '₹0';
+  });
+  selectMedal('f');
+  document.getElementById('btnPlay').style.display = 'flex';
+  document.getElementById('btnReset').style.display = 'none';
+}
+
+function resetMedalStates() {
+  medalStates.f = { current: 0, target: 300 };
+  medalStates.b = { current: 0, target: 300 };
+  medalStates.v = { current: 0, target: 201 }
+}
+
+document.addEventListener('DOMContentLoaded', () => { selectMedal('f'); });
+  </script>
+</body>
+</html>
