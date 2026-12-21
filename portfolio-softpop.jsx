@@ -1,8 +1,56 @@
 // Direction 2: Modern Softpop — butter + clay, rounded, personality-forward
 
+// Current role — edit these four values and the whole site updates.
+const NOW = {
+  company: "Recykal",
+  title: "Senior Product Manager",
+  since: "2026",
+  focus: "digitising collection, marketplace and logistics workflows across India's waste-management ecosystem"
+};
+
+// Read time from word count (~230 words per minute), so labels stay honest.
+const readTime = (body) => {
+  const words = body.map((b) => b.p || b.h || "").join(" ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 230)) + " min read";
+};
+
+// Fade-up on scroll. Respects reduced-motion.
+const useReveal = () => {
+  React.useEffect(() => {
+    const els = document.querySelectorAll(".sp-reveal");
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach((el) => el.classList.add("sp-in"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("sp-in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+};
+
+// Highlights the nav link for the section on screen.
+const useActiveSection = (ids) => {
+  const [active, setActive] = React.useState(null);
+  React.useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, []);
+  return active;
+};
+
 const SoftpopPortfolio = () => {
   const [tab, setTab] = React.useState(0);
   const [openNote, setOpenNote] = React.useState(null);
+  useReveal();
+  const active = useActiveSection(["about", "work", "arc", "writing", "say"]);
 
   const cases = [
   {
@@ -106,24 +154,23 @@ const SoftpopPortfolio = () => {
       {/* Sticky dot-nav */}
       <nav className="sp-dotnav" style={spStyles.dotnav}>
         <div style={spStyles.dotMark}>sb</div>
-        <div style={spStyles.dotLinks}>
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#writing">Notes</a>
-          <a href="#say">Say hi</a>
+        <div className="sp-navlinks" style={spStyles.dotLinks}>
+          {[["about", "About"], ["work", "Work"], ["arc", "Journey"], ["writing", "Notes"]].map(([id, label]) =>
+          <a key={id} href={"#" + id} className={"sp-navlink" + (active === id ? " sp-navlink-on" : "")}>{label}</a>
+          )}
         </div>
-        <a style={spStyles.dotCta} href="#say">
-          <span style={spStyles.avail}></span>Open to roles
+        <a className="sp-btn" style={spStyles.dotCta} href="#say">
+          <span style={spStyles.avail}></span>Say hi
         </a>
       </nav>
 
       {/* HERO */}
-      <section className="sp-hero" style={spStyles.hero}>
+      <section className="sp-hero sp-grain" style={spStyles.hero}>
         <div style={spStyles.heroGlow}></div>
-        <div style={spStyles.heroInner}>
+        <div className="sp-rise" style={spStyles.heroInner}>
           <div style={spStyles.heroPill}>
-            <span style={spStyles.pillDot}></span>
-            Senior PM
+            <span style={spStyles.nowDot}></span>
+            {NOW.title} · <b style={{ fontWeight: 600 }}>{NOW.company}</b>
           </div>
           <h1 style={spStyles.heroH}>
             Hi, I'm <span style={spStyles.heroUnderline}>Sravanthi</span>.<br />
@@ -131,27 +178,36 @@ const SoftpopPortfolio = () => {
             that <span style={spStyles.heroClay}>move the number</span>.
           </h1>
           <p style={spStyles.heroSub}>
-            Senior PM with 5+ years across e-commerce, logistics, and supply chain. I turn messy operational problems into shipped products and measurable growth. Currently at ElasticRun.
+            Senior PM with 6+ years across e-commerce, logistics, marketplaces and sustainability. I turn messy operational problems into shipped products and measurable growth. Now at <b style={{ fontWeight: 600, color: "#2b1d12" }}>{NOW.company}</b>, building tech for India's waste-management ecosystem.
           </p>
           <div style={spStyles.heroCTAs}>
-            <a href="#work" style={spStyles.ctaPrimary}>See the work →</a>
-            <a href="#say" style={spStyles.ctaGhost}>Email me</a>
+            <a href="#work" className="sp-btn" style={spStyles.ctaPrimary}>See the work →</a>
+            <a href="mailto:bollapragadasravanthi8@gmail.com" className="sp-btn sp-btn-ghost" style={spStyles.ctaGhost}>Email me</a>
+          </div>
+          <div style={spStyles.trail}>
+            <span style={spStyles.trailLabel}>Path so far</span>
+            {["JNTU", "Accenture", "IIM Rohtak", "ElasticRun", NOW.company].map((n, i, a) =>
+            <React.Fragment key={n}>
+                <span style={i === a.length - 1 ? spStyles.trailNow : spStyles.trailItem}>{n}</span>
+                {i < a.length - 1 && <span style={spStyles.trailSep}>→</span>}
+              </React.Fragment>
+            )}
           </div>
         </div>
 
         {/* Hero card stack */}
-        <div className="sp-hero-stack" style={spStyles.heroStack}>
-          <div style={{ ...spStyles.stackCard, ...spStyles.stackCard1 }}>
+        <div className="sp-hero-stack sp-rise sp-rise-2" style={spStyles.heroStack}>
+          <div className="sp-stack-card" style={{ ...spStyles.stackCard, ...spStyles.stackCard1 }}>
             <div style={spStyles.stackLabel}>Retailer Loyalty v1</div>
             <div style={spStyles.stackMetric}>+14%</div>
             <div style={spStyles.stackFoot}>MoM sales · 300K stores</div>
           </div>
-          <div style={{ ...spStyles.stackCard, ...spStyles.stackCard2 }}>
+          <div className="sp-stack-card" style={{ ...spStyles.stackCard, ...spStyles.stackCard2 }}>
             <div style={spStyles.stackLabel}>Sales App gamification</div>
             <div style={spStyles.stackMetric}>+36%</div>
             <div style={spStyles.stackFoot}>Sales · −12% attrition</div>
           </div>
-          <div style={{ ...spStyles.stackCard, ...spStyles.stackCard3 }}>
+          <div className="sp-stack-card" style={{ ...spStyles.stackCard, ...spStyles.stackCard3 }}>
             <div style={spStyles.stackLabel}>Mobile Kirana Bank</div>
             <div style={spStyles.stackMetric}>₹1.5Cr</div>
             <div style={spStyles.stackFoot}>Monthly GTV · and growing</div>
@@ -178,7 +234,7 @@ const SoftpopPortfolio = () => {
       </div>
 
       {/* ABOUT */}
-      <section id="about" className="sp-about" style={spStyles.about}>
+      <section id="about" className="sp-about sp-reveal" style={spStyles.about}>
         <div style={spStyles.aboutLeft}>
           <div className="sp-about-photo" style={spStyles.aboutPhoto}>
             <div style={spStyles.photoBlob}>
@@ -192,17 +248,18 @@ const SoftpopPortfolio = () => {
           </div>
         </div>
         <div style={spStyles.aboutRight}>
-          <div style={spStyles.aboutKicker}>About</div>
+          <div style={spStyles.aboutKicker}><span style={spStyles.kickerNum}>01</span>About</div>
           <h2 style={spStyles.aboutH}>A PM who spent her first year<br />in the <em>warehouse</em>.</h2>
           <p>I started my journey at ElasticRun as a management trainee - where “learning the business” meant starting at the warehouse floor. Before I ever wrote a PRD, I rode along with field associates, sat inside kirana stores, and debated routes with dispatchers.</p>
           <p>That ground-level exposure shaped how I think about products: not as features, but as solutions to real, messy, on-the-ground problems. It’s still the lens I use for everything I build.</p>
+          <p>Today I’m a {NOW.title} at {NOW.company}, bringing that same ground-up lens to {NOW.focus}.</p>
           <div className="sp-about-stats" style={spStyles.aboutStats}>
             <div style={{ ...spStyles.aboutStatItem, paddingLeft: 0 }}>
-              <div style={spStyles.aboutStatV}>5<span style={spStyles.aboutStatPlus}>+</span></div>
+              <div style={spStyles.aboutStatV}>6<span style={spStyles.aboutStatPlus}>+</span></div>
               <div style={spStyles.aboutStatL}>Years in<br />product</div>
             </div>
             <div style={spStyles.aboutStatItem}>
-              <div style={spStyles.aboutStatV}>4</div>
+              <div style={spStyles.aboutStatV}>5</div>
               <div style={spStyles.aboutStatL}>Industries<br />shipped in<sup style={spStyles.sup}>1</sup></div>
             </div>
             <div style={spStyles.aboutStatItem}>
@@ -215,15 +272,36 @@ const SoftpopPortfolio = () => {
             </div>
           </div>
           <div style={spStyles.aboutStatsFoot}>
-            <sup>1</sup> E-commerce · Logistics · Distribution · Supply chain
+            <sup>1</sup> E-commerce · Logistics · Distribution · Supply chain · Sustainability
           </div>
         </div>
       </section>
 
+      {/* NOW */}
+      <section id="now" className="sp-now sp-reveal" style={spStyles.now}>
+        <div style={spStyles.nowHead}>
+          <div style={spStyles.sectionKicker}><span style={spStyles.kickerNum}>02</span>Now ✦ {NOW.company}, {NOW.since} —</div>
+          <h2 style={spStyles.nowH}>Same lens, <em style={{ color: "#3d7a4a" }}>new ground</em>.</h2>
+          <p style={spStyles.nowP}>At {NOW.company} I'm {NOW.focus}. Different industry, same kind of user: people doing physical work in the field, who need software that keeps up with them.</p>
+        </div>
+        <div className="sp-now-grid" style={spStyles.nowGrid}>
+          {[
+          { v: "₹80L", l: "potential annual savings", d: "Led the 0-to-1 build and rollout of an in-house logistics platform that replaced an external solution." },
+          { v: "₹50Cr", l: "tender won", d: "Built the tech solution and product proposal behind Recykal's winning TASMAC bid for post-consumer bottle collection and incentives." }].
+          map((x, i) =>
+          <div key={i} className="sp-lift" style={spStyles.nowCard}>
+              <div style={spStyles.nowV}>{x.v}</div>
+              <div style={spStyles.nowL}>{x.l}</div>
+              <p style={spStyles.nowD}>{x.d}</p>
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* WORK — tabbed */}
-      <section id="work" className="sp-work" style={spStyles.work}>
+      <section id="work" className="sp-work sp-reveal" style={spStyles.work}>
         <div style={spStyles.workHead}>
-          <div style={spStyles.sectionKicker}>SELECTED WORK ✦ 2021 — NOW</div>
+          <div style={spStyles.sectionKicker}><span style={spStyles.kickerNum}>03</span>Selected work ✦ ElasticRun, 2021 — 2026</div>
           <h2 style={spStyles.workH}>Three that moved the number.</h2>
         </div>
 
@@ -302,10 +380,10 @@ const SoftpopPortfolio = () => {
       </section>
 
       {/* EXPERIENCE / TIMELINE */}
-      <section className="sp-xp" style={spStyles.xp}>
-        <div style={spStyles.sectionKicker}>The arc</div>
+      <section id="arc" className="sp-xp sp-reveal" style={spStyles.xp}>
+        <div style={spStyles.sectionKicker}><span style={spStyles.kickerNum}>04</span>The arc</div>
         <h2 style={spStyles.xpH}>How I got here.</h2>
-        <p style={spStyles.xpLede}>Engineer → IT → MBA → Product Manager. Each turn was a deliberate left-step toward the actual problem: building product for the people the internet hasn't reached yet.</p>
+        <p style={spStyles.xpLede}>Engineer → IT → MBA → Product Manager → sustainability. Each turn was a deliberate left-step toward the actual problem: building product for the people the internet hasn't reached yet.</p>
 
         <div style={spStyles.arcWrap}>
           {/* Curving SVG path with arrow markers, anchoring each node */}
@@ -315,12 +393,11 @@ const SoftpopPortfolio = () => {
                 <path d="M0,0 L12,6 L0,12 L3,6 Z" fill="#c26b4a" />
               </marker>
             </defs>
-            {/* Six nodes spaced along x; alternating y for arc rhythm */}
-            <path d="M 80,180 C 180,80 240,80 300,180" stroke="#c26b4a" strokeWidth="2" strokeDasharray="6 6" fill="none" markerEnd="url(#arc-arrow)" />
-            <path d="M 320,180 C 380,260 440,260 500,180" stroke="#c26b4a" strokeWidth="2" strokeDasharray="6 6" fill="none" markerEnd="url(#arc-arrow)" />
-            <path d="M 520,180 C 580,80 640,80 700,180" stroke="#c26b4a" strokeWidth="2" strokeDasharray="6 6" fill="none" markerEnd="url(#arc-arrow)" />
-            <path d="M 720,180 C 780,260 840,260 900,180" stroke="#c26b4a" strokeWidth="2" strokeDasharray="6 6" fill="none" markerEnd="url(#arc-arrow)" />
-            <path d="M 920,180 C 980,80 1040,80 1100,180" stroke="#c26b4a" strokeWidth="2" strokeDasharray="6 6" fill="none" markerEnd="url(#arc-arrow)" />
+            {/* Seven nodes spaced along x; alternating y for arc rhythm */}
+            {Array.from({ length: 6 }).map((_, i) => {
+              const w = 1200 / 7, x0 = w * (i + 0.5) + 14, x1 = w * (i + 1.5) - 14, cy = i % 2 === 0 ? 80 : 280;
+              return <path key={i} d={`M ${x0},180 C ${x0 + w * 0.3},${cy} ${x1 - w * 0.3},${cy} ${x1},180`} stroke="#c26b4a" strokeWidth="2" strokeDasharray="6 6" fill="none" markerEnd="url(#arc-arrow)" />;
+            })}
           </svg>
 
           <div className="sp-arc-grid" style={spStyles.arcGrid}>
@@ -330,7 +407,8 @@ const SoftpopPortfolio = () => {
             { d: "2019", chip: "MBA", t: "IIM Rohtak", sub: "Marketing & Analytics", icon: "📚", up: true },
             { d: "2021", chip: "Mgmt trainee", t: "ElasticRun", sub: "Rural commerce operations", icon: "🚛", up: false },
             { d: "2022", chip: "PM", t: "ElasticRun", sub: "Field sales tooling", icon: "📱", up: true },
-            { d: "2024", chip: "Senior PM", t: "ElasticRun", sub: "B2B and B2C commerce platforms", icon: "⭐", up: false, current: true }].
+            { d: "2024", chip: "Senior PM", t: "ElasticRun", sub: "B2B and B2C commerce platforms", icon: "⭐", up: false },
+            { d: NOW.since, chip: "Senior PM", t: NOW.company, sub: "Waste management and circular economy", icon: "♻", up: true, current: true }].
             map((x, i) =>
             <div key={i} className="sp-arc-node" style={{ ...spStyles.arcNode, ...(x.up ? spStyles.arcNodeUp : spStyles.arcNodeDown) }}>
                 {x.up &&
@@ -361,30 +439,36 @@ const SoftpopPortfolio = () => {
       </section>
 
       {/* SKILLS */}
-      <section className="sp-skills" style={spStyles.skills}>
-        <div style={spStyles.sectionKicker}>Toolkit</div>
+      <section className="sp-skills sp-reveal" style={spStyles.skills}>
+        <div style={spStyles.sectionKicker}><span style={spStyles.kickerNum}>05</span>Toolkit</div>
         <h2 style={spStyles.skillsH}>What I'm good at.</h2>
-        <div style={spStyles.chipCloud}>
-          {["Product Strategy", "Roadmapping", "OKRs & KPIs", "Backlog Prioritization", "Stakeholder Mgmt", "User Research", "A/B Testing", "UI/UX", "GenAI", "Agile / Scrum", "Jira & Confluence", "GTM Strategy", "Incentive Design", "Field Research", "Data storytelling"].map((s, i) =>
-          <span key={i} style={{ ...spStyles.chip, background: i % 4 === 0 ? "#f5d892" : i % 4 === 1 ? "#fdf2dc" : i % 4 === 2 ? "#e8c9b0" : "#ffffff" }}>
-              {s}
-            </span>
+        <div className="sp-skill-groups" style={spStyles.skillGroups}>
+          {[
+          { h: "Strategy", c: "#f5d892", items: ["Product Strategy", "Roadmapping", "OKRs & KPIs", "GTM Strategy", "0 → 1"] },
+          { h: "Discovery", c: "#e8c9b0", items: ["User Research", "Field Research", "A/B Testing", "Product Analytics", "Data storytelling"] },
+          { h: "Craft", c: "#ffffff", items: ["UI/UX", "Incentive Design", "GenAI", "Figma", "PRDs"] },
+          { h: "Delivery", c: "#fdf6e4", items: ["Agile / Scrum", "Backlog Prioritization", "Stakeholder Mgmt", "Jira & Confluence", "Mixpanel"] }].
+          map((g) =>
+          <div key={g.h} className="sp-lift" style={{ ...spStyles.skillGroup, background: g.c }}>
+              <div style={spStyles.skillGroupH}>{g.h}</div>
+              {g.items.map((s) => <div key={s} style={spStyles.skillItem}>{s}</div>)}
+            </div>
           )}
         </div>
       </section>
 
       {/* WRITING */}
-      <section id="writing" className="sp-writing" style={spStyles.writing}>
-        <div style={spStyles.sectionKicker}>Notes</div>
+      <section id="writing" className="sp-writing sp-reveal" style={spStyles.writing}>
+        <div style={spStyles.sectionKicker}><span style={spStyles.kickerNum}>06</span>Notes</div>
         <h2 style={spStyles.writingH}>Things I'm thinking about.</h2>
         <div className="sp-notes-grid" style={spStyles.notesGrid}>
           {notes.map((n, i) =>
           <button
             key={i}
             onClick={() => setOpenNote(openNote === i ? null : i)}
-            style={{ ...spStyles.noteCard, ...(openNote === i ? spStyles.noteCardActive : {}) }}>
+            className="sp-lift" style={{ ...spStyles.noteCard, ...(openNote === i ? spStyles.noteCardActive : {}) }}>
             
-              <div style={spStyles.noteMeta}>{n.m}</div>
+              <div style={spStyles.noteMeta}>{readTime(n.body)} · {n.m.split(" · ")[1]}</div>
               <h4 style={spStyles.noteT}>{n.t}</h4>
               <p style={spStyles.noteD}>{n.d}</p>
               <div style={spStyles.noteArrow}>{openNote === i ? "Close ↑" : "Read →"}</div>
@@ -393,7 +477,7 @@ const SoftpopPortfolio = () => {
         </div>
         {openNote !== null &&
         <article className="sp-essay" style={spStyles.essay}>
-          <div style={spStyles.essayMeta}>{notes[openNote].m}</div>
+          <div style={spStyles.essayMeta}>{readTime(notes[openNote].body)} · {notes[openNote].m.split(" · ")[1]}</div>
           <h3 style={spStyles.essayH}>{notes[openNote].t}</h3>
           <p style={spStyles.essayLede}>{notes[openNote].d}</p>
           {notes[openNote].body.map((para, pi) =>
@@ -406,11 +490,11 @@ const SoftpopPortfolio = () => {
       </section>
 
       {/* CONTACT */}
-      <section id="say" className="sp-contact" style={spStyles.contact}>
+      <section id="say" className="sp-contact sp-grain" style={spStyles.contact}>
         <div style={spStyles.contactBlob}></div>
         <div style={spStyles.contactInner}>
           <h2 style={spStyles.contactH}>Say hi 👋</h2>
-          <p style={spStyles.contactSub}>Hiring for a PM role? Building something in rural / supply chain? Want to swap field stories? My inbox is open.</p>
+          <p style={spStyles.contactSub}>Building something in supply chain, sustainability or rural commerce? Want to swap field stories? My inbox is open.</p>
           <a href="mailto:bollapragadasravanthi8@gmail.com" style={spStyles.contactBig}>
             bollapragadasravanthi8@gmail.com
           </a>
@@ -420,7 +504,7 @@ const SoftpopPortfolio = () => {
           </div>
         </div>
         <div className="sp-contact-foot" style={spStyles.contactFoot}>
-          <span>© Sravanthi Bollapragada · 2026</span>
+          <span>© Sravanthi Bollapragada · {new Date().getFullYear()}</span>
           <span>Made with chai &amp; curiosity</span>
         </div>
       </section>
@@ -430,6 +514,45 @@ const SoftpopPortfolio = () => {
 
 const spCSS = `
   @keyframes spMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes spRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes spNowPulse { 0% { box-shadow: 0 0 0 0 #3d8b4a66; } 100% { box-shadow: 0 0 0 8px #3d8b4a00; } }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  .sp-root a:focus-visible, .sp-root button:focus-visible { outline: 2px solid #c26b4a; outline-offset: 3px; border-radius: 999px; }
+
+  /* entrance + scroll reveal */
+  .sp-rise { animation: spRise 0.8s cubic-bezier(.2,.7,.2,1) both; }
+  .sp-rise-2 { animation-delay: 0.15s; }
+  .sp-reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s cubic-bezier(.2,.7,.2,1), transform 0.8s cubic-bezier(.2,.7,.2,1); }
+  .sp-reveal.sp-in { opacity: 1; transform: none; }
+
+  /* soft paper grain */
+  .sp-grain { position: relative; }
+  .sp-grain::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply; z-index: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.11 0 0 0 0 0.07 0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .sp-contact.sp-grain::after { mix-blend-mode: screen; opacity: 0.25; }
+
+  /* nav */
+  .sp-navlink { text-decoration: none; padding: 6px 12px; border-radius: 999px; opacity: 0.75; transition: background 0.2s, opacity 0.2s; }
+  .sp-navlink:hover { opacity: 1; background: #fdf6e414; }
+  .sp-navlink-on { opacity: 1; background: #fdf6e41f; }
+
+  /* buttons + cards */
+  .sp-btn { transition: transform 0.2s, box-shadow 0.2s, background 0.2s; }
+  .sp-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #2b1d1226; }
+  .sp-btn-ghost:hover { background: #ffffff; }
+  .sp-lift { transition: transform 0.25s cubic-bezier(.2,.7,.2,1), box-shadow 0.25s; }
+  .sp-lift:hover { transform: translateY(-4px); box-shadow: 0 16px 34px #2b1d121f; }
+  .sp-stack-card { transform: rotate(var(--r)); transition: transform 0.45s cubic-bezier(.2,.7,.2,1), box-shadow 0.45s; }
+  .sp-hero-stack:hover .sp-stack-card { transform: translate(var(--fx), var(--fy)) rotate(calc(var(--r) * 1.6)); box-shadow: 0 20px 44px #2b1d1226; }
+  .sp-hero-stack .sp-stack-card:hover { transform: translate(var(--fx), calc(var(--fy) - 10px)) rotate(0deg) scale(1.04); z-index: 5; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .sp-root *, .sp-root *::after { animation: none !important; transition: none !important; }
+    .sp-reveal { opacity: 1; transform: none; }
+  }
   .sp-root *::selection { background: #c26b4a; color: #fffaee; }
   .sp-root img, .sp-root iframe { max-width: 100%; }
 
@@ -442,6 +565,8 @@ const spCSS = `
     .sp-work, .sp-xp, .sp-skills, .sp-writing { padding: 72px 32px !important; }
     .sp-contact { padding: 72px 32px 40px !important; }
     .sp-case-card { padding: 36px !important; }
+    .sp-now { padding: 72px 32px !important; }
+    .sp-skill-groups { grid-template-columns: repeat(2, 1fr) !important; }
     .sp-arc-grid { grid-template-columns: repeat(3, 1fr) !important; row-gap: 24px; height: auto !important; }
     .sp-arc-svg { display: none !important; }
     .sp-arc-node { height: auto !important; padding: 12px 0 !important; justify-content: flex-start !important; }
@@ -495,6 +620,11 @@ const spCSS = `
     .sp-arc-dot { margin: 0 !important; flex-shrink: 0; }
 
     .sp-notes-grid { grid-template-columns: 1fr !important; }
+    .sp-now { padding: 56px 20px !important; }
+    .sp-now h2 { font-size: 38px !important; }
+    .sp-now-grid { grid-template-columns: 1fr !important; }
+    .sp-skill-groups { grid-template-columns: 1fr !important; }
+    .sp-navlinks { display: none !important; }
     .sp-essay { padding: 28px 22px !important; border-radius: 22px !important; }
     .sp-essay h3 { font-size: 30px !important; }
 
@@ -544,6 +674,28 @@ const spStyles = {
     padding: "6px 14px", background: "#fff", border: "1px solid #2b1d1218",
     borderRadius: 999, fontSize: 13, marginBottom: 28
   },
+  nowDot: { width: 8, height: 8, borderRadius: "50%", background: "#3d8b4a", animation: "spNowPulse 1.8s ease-out infinite" },
+  kickerNum: { fontFamily: "'Instrument Serif', serif", fontStyle: "italic", fontSize: 16, letterSpacing: 0, marginRight: 10, color: "#2b1d1266", textTransform: "none" },
+  trail: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 36, fontSize: 13, color: "#2b1d1299" },
+  trailLabel: { fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", marginRight: 6, color: "#c26b4a", fontWeight: 600 },
+  trailItem: {},
+  trailNow: { color: "#2b1d12", fontWeight: 600, background: "#ffffff", border: "1px solid #3d8b4a55", padding: "3px 10px", borderRadius: 999 },
+  trailSep: { opacity: 0.4 },
+
+  now: { padding: "96px 64px", background: "linear-gradient(180deg, #fdf6e4 0%, #eef3e6 100%)" },
+  nowHead: { maxWidth: 760, marginBottom: 40 },
+  nowH: { fontFamily: "'Instrument Serif', serif", fontSize: 64, fontWeight: 400, lineHeight: 1.05, margin: "0 0 16px", letterSpacing: "-0.03em" },
+  nowP: { fontSize: 18, lineHeight: 1.55, color: "#2b1d12bb", margin: 0, textWrap: "pretty" },
+  nowGrid: { display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 },
+  nowCard: { background: "#fff", borderRadius: 24, padding: 32, border: "1px solid #3d7a4a22" },
+  nowV: { fontFamily: "'Instrument Serif', serif", fontSize: 64, lineHeight: 1, letterSpacing: "-0.03em", color: "#3d7a4a" },
+  nowL: { fontSize: 14, fontWeight: 600, marginTop: 8, marginBottom: 12 },
+  nowD: { fontSize: 15, lineHeight: 1.55, color: "#2b1d12bb", margin: 0, textWrap: "pretty" },
+
+  skillGroups: { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 },
+  skillGroup: { borderRadius: 22, padding: "24px 24px 18px", border: "1px solid #2b1d1218" },
+  skillGroupH: { fontFamily: "'Instrument Serif', serif", fontStyle: "italic", fontSize: 26, marginBottom: 14, color: "#2b1d12" },
+  skillItem: { fontSize: 15, padding: "9px 0", borderTop: "1px solid #2b1d1214" },
   pillDot: { width: 6, height: 6, borderRadius: "50%", background: "#c26b4a" },
   heroH: {
     fontFamily: "'Instrument Serif', serif", fontWeight: 400,
@@ -566,14 +718,14 @@ const spStyles = {
     textDecoration: "none", fontSize: 15, fontWeight: 500, border: "1px solid #2b1d1233"
   },
 
-  heroStack: { position: "relative", height: 420, zIndex: 2 },
+  heroStack: { position: "relative", height: 420, zIndex: 2, cursor: "default" },
   stackCard: {
     position: "absolute", width: 260, padding: 22, borderRadius: 20,
     boxShadow: "0 12px 36px #2b1d1218, inset 0 1px 0 #ffffff80"
   },
-  stackCard1: { top: 0, right: 120, background: "#ffffff", transform: "rotate(-6deg)" },
-  stackCard2: { top: 130, right: 20, background: "#f5d892", transform: "rotate(4deg)" },
-  stackCard3: { top: 270, right: 160, background: "#c26b4a", color: "#fffaee", transform: "rotate(-3deg)" },
+  stackCard1: { top: 0, right: 120, background: "#ffffff", "--r": "-6deg", "--fx": "-24px", "--fy": "-10px" },
+  stackCard2: { top: 130, right: 20, background: "#f5d892", "--r": "4deg", "--fx": "18px", "--fy": "0px" },
+  stackCard3: { top: 270, right: 160, background: "#c26b4a", color: "#fffaee", "--r": "-3deg", "--fx": "-8px", "--fy": "14px" },
   stackLabel: { fontSize: 12, opacity: 0.7, letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 10 },
   stackMetric: { fontFamily: "'Instrument Serif', serif", fontSize: 64, lineHeight: 1, letterSpacing: "-0.03em" },
   stackFoot: { fontSize: 13, opacity: 0.7, marginTop: 10 },
@@ -749,7 +901,7 @@ const spStyles = {
 
   arcWrap: { position: "relative", width: "100%", paddingTop: 24, paddingBottom: 24 },
   arcSvg: { position: "absolute", top: 0, left: 0, width: "100%", height: 360, pointerEvents: "none", zIndex: 1 },
-  arcGrid: { position: "relative", display: "grid", gridTemplateColumns: "repeat(6, 1fr)", height: 360, zIndex: 2 },
+  arcGrid: { position: "relative", display: "grid", gridTemplateColumns: "repeat(7, 1fr)", height: 360, zIndex: 2 },
   arcNode: { position: "relative", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%" },
   arcNodeUp: { justifyContent: "flex-start", paddingTop: 10 },
   arcNodeDown: { justifyContent: "flex-end", paddingBottom: 10 },
