@@ -102,9 +102,9 @@ body::after {
 .fc-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; font-weight: 600; }
 .fc-num { font-family: var(--serif); font-size: 38px; line-height: 1; letter-spacing: -0.03em; margin: 6px 0 4px; }
 .fc-foot { font-size: 12px; opacity: .75; line-height: 1.35; }
-.fc-1 { top: 0; left: 0; background: var(--paper); transform: rotate(-4deg); }
-.fc-2 { top: 0; right: 0; background: var(--butter); transform: rotate(3deg); animation-delay: -2s; }
-.fc-3 { bottom: 0; right: 0; background: var(--leaf); color: var(--paper); transform: rotate(-3deg); animation-delay: -4s; }
+.fc-1 { bottom: 0; right: 0; background: var(--clay); color: var(--paper); transform: rotate(2deg); }
+.fc-2 { top: 0; right: 0; background: var(--butter); transform: rotate(-2deg); animation-delay: -2s; }
+.fc-3 { bottom: 0; left: 0; background: var(--leaf); color: var(--paper); transform: rotate(-2deg); animation-delay: -4s; }
 @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 
 /* ---------- Strip ---------- */
@@ -280,7 +280,9 @@ body::after {
   .nav-links { display: none; }
   .hero-art { margin-top: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .loop { grid-column: 1 / -1; }
-  .float-card { position: static; transform: none; animation: none; padding: 12px; border-radius: 16px; }
+  .links { display: none; }
+  .fc-3 { order: 1; } .fc-1 { order: 2; } .fc-2 { order: 3; }
+  .float-card { position: static; width: auto; min-width: 0; transform: none; animation: none; padding: 12px; border-radius: 16px; }
   .fc-label { font-size: 9px; }
   .fc-num { font-size: 28px; }
   .fc-foot { font-size: 11px; line-height: 1.3; }
