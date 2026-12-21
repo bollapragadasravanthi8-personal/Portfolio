@@ -98,13 +98,13 @@ body::after {
 .spin-slow { transform-origin: 160px 160px; animation: spin 40s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.float-card { position: absolute; display: flex; flex-direction: column; padding: 16px 20px; border-radius: 20px; box-shadow: 0 16px 40px #1f1a1424; animation: bob 6s ease-in-out infinite; }
+.float-card { position: absolute; display: flex; flex-direction: column; width: 172px; padding: 14px 16px; border-radius: 18px; box-shadow: 0 16px 40px #1f1a1424; animation: bob 6s ease-in-out infinite; }
 .fc-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; font-weight: 600; }
-.fc-num { font-family: var(--serif); font-size: 46px; line-height: 1; letter-spacing: -0.03em; margin: 6px 0 4px; }
-.fc-foot { font-size: 12px; opacity: .75; }
-.fc-1 { top: 2%; left: -4%; background: var(--paper); transform: rotate(-5deg); }
-.fc-2 { top: 40%; right: -6%; background: var(--butter); transform: rotate(4deg); animation-delay: -2s; }
-.fc-3 { bottom: 0; left: 4%; background: var(--leaf); color: var(--paper); transform: rotate(-3deg); animation-delay: -4s; }
+.fc-num { font-family: var(--serif); font-size: 38px; line-height: 1; letter-spacing: -0.03em; margin: 6px 0 4px; }
+.fc-foot { font-size: 12px; opacity: .75; line-height: 1.35; }
+.fc-1 { top: 0; left: 0; background: var(--paper); transform: rotate(-4deg); }
+.fc-2 { top: 0; right: 0; background: var(--butter); transform: rotate(3deg); animation-delay: -2s; }
+.fc-3 { bottom: 0; right: 0; background: var(--leaf); color: var(--paper); transform: rotate(-3deg); animation-delay: -4s; }
 @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 
 /* ---------- Strip ---------- */
