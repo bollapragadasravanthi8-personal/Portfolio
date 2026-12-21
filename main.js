@@ -5,8 +5,8 @@ const cases = [
 {
   title: "Recykal's logistics platform, built in-house",
   chip: "0 → 1 · Build vs buy",
-  hook: "Recykal ran its collection logistics on an external platform. I led the 0-to-1 build of our own, so the workflows fit how waste actually moves in India, with a potential ₹80L a year in savings.",
-  stats: [{ v: "₹80L", l: "potential annual savings", c: "from retiring the external solution" }, { v: "0 → 1", l: "built and rolled out", c: "from first design to live use" }, { v: "In-house", l: "platform owned", c: "replacing a third-party tool" }],
+  hook: "Recykal ran its collection logistics on an external platform. I led the 0-to-1 build of our own, so the workflows fit how waste actually moves in India, saving a potential ₹80L a year at current usage, and more as usage grows.",
+  stats: [{ v: "₹80L", l: "potential annual savings", c: "at current usage, growing with adoption" }, { v: "0 → 1", l: "built and rolled out", c: "from first design to live use" }, { v: "In-house", l: "platform owned", c: "replacing a third-party tool" }],
   steps: [
   { n: "01", h: "Made the case to build", p: "Mapped where the external platform didn't fit Recykal's collection workflows, and what it cost, then made the build-vs-buy call." },
   { n: "02", h: "Designed for the field", p: "Shaped the platform around the people moving material every day, the same lens I learned on kirana routes." },
