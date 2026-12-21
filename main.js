@@ -3,6 +3,17 @@
 
 const cases = [
 {
+  title: "Recykal's logistics platform, built in-house",
+  chip: "0 → 1 · Build vs buy",
+  hook: "Recykal ran its collection logistics on an external platform. I led the 0-to-1 build of our own, so the workflows fit how waste actually moves in India, with a potential ₹80L a year in savings.",
+  stats: [{ v: "₹80L", l: "potential annual savings", c: "from retiring the external solution" }, { v: "0 → 1", l: "built and rolled out", c: "from first design to live use" }, { v: "In-house", l: "platform owned", c: "replacing a third-party tool" }],
+  steps: [
+  { n: "01", h: "Made the case to build", p: "Mapped where the external platform didn't fit Recykal's collection workflows, and what it cost, then made the build-vs-buy call." },
+  { n: "02", h: "Designed for the field", p: "Shaped the platform around the people moving material every day, the same lens I learned on kirana routes." },
+  { n: "03", h: "Shipped and switched over", p: "Took it from zero to rollout, replacing the external solution with a platform Recykal owns." }],
+  pill: "Recykal · 2026"
+},
+{
   title: "Gamifying incentives for gig workers",
   chip: "Behavior design × Cognitive load",
   hook: "Field workers walked into stores with 23 SKU targets, 7 KPI tabs, and zero clarity. I cut the dashboard to three medals — the only three things that mattered at this outlet, today.",
@@ -93,6 +104,7 @@ const notes = [
 }];
 // ---------- Small icons (original, drawn here) ----------
 const ICONS = {
+  truck: '<svg viewBox="0 0 24 24" fill="none" stroke="#1f1a14" stroke-width="1.8" stroke-linejoin="round"><path d="M2 6h11v10H2z" fill="#9fd2b4"/><path d="M13 9h4l4 4v3h-8z" fill="#fffaf0"/><circle cx="6" cy="17.5" r="2" fill="#fffaf0"/><circle cx="17" cy="17.5" r="2" fill="#fffaf0"/></svg>',
   medal: '<svg viewBox="0 0 24 24" fill="none" stroke="#1f1a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l4 7 4-7"/><circle cx="12" cy="15" r="6" fill="#f2cf6b"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.6l2-.3z" fill="#1f1a14" stroke="none"/></svg>',
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="#1f1a14" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3" fill="#fffaf0"/><path d="M9 7h6M9 11h6M9 15h3"/><circle cx="12" cy="19" r=".6" fill="#1f1a14"/></svg>',
   store: '<svg viewBox="0 0 24 24" fill="none" stroke="#1f1a14" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5z" fill="#c8643f"/><path d="M4 9v11h16V9"/><path d="M10 20v-6h4v6"/><path d="M17 3.5l.6 1.2 1.3.2-.95.9.2 1.3-1.15-.6-1.15.6.2-1.3-.95-.9 1.3-.2z" fill="#f2cf6b" stroke="none"/></svg>',
@@ -104,6 +116,12 @@ const ICONS = {
 
 // Larger case illustrations
 const ILLOS = [
+  // route map with a truck
+  '<svg viewBox="0 0 220 180" aria-hidden="true"><circle cx="110" cy="95" r="80" fill="#dcebdf"/>' +
+  '<path d="M40,140 C70,140 60,90 100,90 S150,50 180,52" fill="none" stroke="#2f6b4f" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>' +
+  '<g transform="translate(40,140)"><circle r="9" fill="#c8643f" stroke="#1f1a14" stroke-width="2.5"/></g>' +
+  '<g transform="translate(180,52)"><path d="M0,-22 c-10,0 -16,7 -16,15 c0,11 16,25 16,25 s16,-14 16,-25 c0,-8 -6,-15 -16,-15z" fill="#f2cf6b" stroke="#1f1a14" stroke-width="2.5"/><circle cy="-8" r="5" fill="#1f1a14"/></g>' +
+  '<g transform="translate(88,98)"><path d="M0,0 h40 v26 h-40z" fill="#9fd2b4" stroke="#1f1a14" stroke-width="2.5"/><path d="M40,8 h14 l10,10 v8 h-24z" fill="#fffaf0" stroke="#1f1a14" stroke-width="2.5" stroke-linejoin="round"/><circle cx="12" cy="30" r="6" fill="#fffaf0" stroke="#1f1a14" stroke-width="2.5"/><circle cx="52" cy="30" r="6" fill="#fffaf0" stroke="#1f1a14" stroke-width="2.5"/><path d="M12,13 a6,6 0 1 1 6,6" fill="none" stroke="#2f6b4f" stroke-width="2.5" stroke-linecap="round"/></g></svg>',
   // three medals
   '<svg viewBox="0 0 220 180" aria-hidden="true"><circle cx="110" cy="95" r="80" fill="#fbedc4"/>' +
   [[46, 104, "#e8a27c", "Focus"], [110, 84, "#f2cf6b", "Brand"], [174, 104, "#9fd2b4", "Velocity"]].map(([x, y, c, l]) =>
@@ -116,7 +134,7 @@ const ILLOS = [
   '<g transform="translate(160,46)"><circle r="22" fill="#f2cf6b" stroke="#1f1a14" stroke-width="3"/><path d="M0,-11 l3.2,6.6 7.3,1 -5.3,5.1 1.3,7.2 -6.5,-3.4 -6.5,3.4 1.3,-7.2 -5.3,-5.1 7.3,-1z" fill="#1f1a14"/></g>' +
   '<g font-family="Instrument Sans, sans-serif" font-size="10" font-weight="600"><rect x="24" y="110" width="40" height="16" rx="8" fill="#fffaf0" stroke="#1f1a1433"/><text x="44" y="121" text-anchor="middle">+120</text><rect x="20" y="132" width="44" height="16" rx="8" fill="#9fd2b4"/><text x="42" y="143" text-anchor="middle">GOLD</text></g></svg>'
 ];
-const CASE_ICONS = ["medal", "phone", "store"];
+const CASE_ICONS = ["truck", "medal", "phone", "store"];
 
 // ---------- Helpers ----------
 const $ = (s, r = document) => r.querySelector(s);
@@ -146,7 +164,7 @@ function renderCase() {
     </div>
     <div class="case-stats">${c.stats.map((s) => `<div><b>${esc(s.v)}</b><span>${esc(s.l)}</span><small>${esc(s.c)}</small></div>`).join("")}</div>
     <div class="case-steps">${c.steps.map((s) => `<div class="step"><div class="step-n">${s.n}</div><h4>${esc(s.h)}</h4><p>${esc(s.p)}</p></div>`).join("")}</div>
-    ${current === 0 ? `<div class="proto"><div class="proto-label">Live prototype · before and after</div>
+    ${current === 1 ? `<div class="proto"><div class="proto-label">Live prototype · before and after</div>
       <iframe src="Gamified Incentive Mockup.html" title="Gamified incentive prototype" loading="lazy"></iframe>
       <div class="proto-cap"><b class="tag">Interactive</b><span>Hit <b>Play Demo</b> to watch the cart fill and the three medals light up as daily targets are cleared. The left phone is what field reps saw before, a spreadsheet of 23 SKU targets. The right phone is the gamified rebuild.</span></div></div>` : ""}`;
   $("#case").style.animation = "none"; void $("#case").offsetWidth; $("#case").style.animation = "";
