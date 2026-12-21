@@ -20,7 +20,7 @@ const cases = [
   stats: [{ v: "+36%", l: "sales", c: "vs. pre-launch baseline" }, { v: "+8.5%", l: "margin", c: "on focus SKUs" }, { v: "−12%", l: "attrition", c: "in field workforce" }],
   steps: [
   { n: "01", h: "Found the real problem", p: "14 ride-alongs across 3 states. The issue wasn't motivation — it was overload. Workers were juggling 23 SKU targets per outlet across 30+ outlets a day, with no view of what mattered most where." },
-  { n: "02", h: "Designed for one outlet at a time", p: "Replaced the everything-everywhere dashboard with three medals scoped to the store in front of them — Focus SKUs, Brand push, Velocity stock — each with a transparent ₹ target derived from that outlet's history." },
+  { n: "02", h: "Designed for one outlet at a time", p: "Replaced the everything-everywhere dashboard with three medals scoped to the store in front of them — Focus, Brand and Value — each with a transparent ₹ target derived from that outlet's history." },
   { n: "03", h: "Made the math visible", p: "Every order updates the medals live. The earned incentive renders the moment the order is placed — no waiting, no spreadsheets, no manager DMs to figure out the payout." }],
 
   pill: "ElasticRun · 2023"
@@ -124,7 +124,7 @@ const ILLOS = [
   '<g transform="translate(88,98)"><path d="M0,0 h40 v26 h-40z" fill="#9fd2b4" stroke="#1f1a14" stroke-width="2.5"/><path d="M40,8 h14 l10,10 v8 h-24z" fill="#fffaf0" stroke="#1f1a14" stroke-width="2.5" stroke-linejoin="round"/><circle cx="12" cy="30" r="6" fill="#fffaf0" stroke="#1f1a14" stroke-width="2.5"/><circle cx="52" cy="30" r="6" fill="#fffaf0" stroke="#1f1a14" stroke-width="2.5"/><path d="M12,13 a6,6 0 1 1 6,6" fill="none" stroke="#2f6b4f" stroke-width="2.5" stroke-linecap="round"/></g></svg>',
   // three medals
   '<svg viewBox="0 0 220 180" aria-hidden="true"><circle cx="110" cy="95" r="80" fill="#fbedc4"/>' +
-  [[46, 104, "#e8a27c", "Focus"], [110, 84, "#f2cf6b", "Brand"], [174, 104, "#9fd2b4", "Velocity"]].map(([x, y, c, l]) =>
+  [[46, 104, "#e8a27c", "Focus"], [110, 84, "#f2cf6b", "Brand"], [174, 104, "#9fd2b4", "Value"]].map(([x, y, c, l]) =>
     `<path d="M${x - 12},${y - 52} l12,24 l12,-24" fill="none" stroke="#1f1a14" stroke-width="3"/><circle cx="${x}" cy="${y}" r="22" fill="${c}" stroke="#1f1a14" stroke-width="3"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-family="Instrument Serif, serif" font-size="20" fill="#1f1a14">✦</text><text x="${x}" y="${y + 44}" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600" fill="#1f1a14a0">${l.toUpperCase()}</text>`).join("") + '</svg>',
   // phone with 3 verbs
   '<svg viewBox="0 0 220 180" aria-hidden="true"><circle cx="110" cy="95" r="80" fill="#f1d3c2"/><rect x="72" y="18" width="76" height="150" rx="16" fill="#1f1a14"/><rect x="78" y="30" width="64" height="126" rx="10" fill="#fffaf0"/>' +
